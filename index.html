@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ari Maulana | Jasa website dan aplikasi web</title>
+<meta name="description" content="Ari Maulana, developer di Jakarta. Jasa pembuatan website, perawatan website, dan aplikasi web untuk usaha.">
+<link rel="canonical" href="https://riganjil.github.io/">
+<meta property="og:title" content="Ari Maulana | Jasa website dan aplikasi web">
+<meta property="og:description" content="Ari Maulana, developer di Jakarta. Jasa pembuatan website, perawatan website, dan aplikasi web untuk usaha.">
+<meta property="og:image" content="https://riganjil.github.io/aset/og.jpg">
+<meta property="og:url" content="https://riganjil.github.io/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232bd9a8'/%3E%3Ctext x='32' y='41' font-family='Arial, sans-serif' font-weight='700' font-size='25' fill='%230a0e13' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e13;
+    --bg-elev: #111720;
+    --border: #212b37;
+    --fg: #eef1f4;
+    --fg-dim: #8a96a3;
+    --accent: #2bd9a8;
+    --accent-dim: #163f33;
+    --font-display: 'Sora', 'Segoe UI', sans-serif;
+    --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:var(--font-body);line-height:1.65;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#04140f;}
+  a{color:var(--accent);text-decoration:none;}
+  h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;}
+
+  .wrap{
+    max-width:1040px;margin:0 auto;
+    padding-left:max(20px, env(safe-area-inset-left,0px));
+    padding-right:max(20px, env(safe-area-inset-right,0px));
+  }
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,14,19,0.82);border-bottom:1px solid var(--border);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;}
+  .brand{font-family:var(--font-display);font-weight:600;font-size:1.02rem;color:var(--fg);border-bottom:none;transition:color .2s;}
+  .brand:hover{color:var(--accent);}
+  .navlinks{display:flex;gap:26px;font-size:0.88rem;}
+  .navlinks a{color:var(--fg-dim);transition:color .2s;}
+  .navlinks a:hover{color:var(--fg);}
+  .navlinks a.active{color:var(--fg);font-weight:600;}
+
+  .eyebrow-tag,.contact-grid .tag{font-family:var(--font-mono);font-size:.76rem;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;border:0;padding:0}
+  .project-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:7px;margin-bottom:18px;border:1px solid var(--border)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:148px 0 80px;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:0.76rem;letter-spacing:0.12em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:18px;display:block;
+  }
+  .hero h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:600;line-height:1.12;margin-bottom:18px;max-width:680px;}
+  .hero h1 .accent-word{color:var(--accent);}
+  .hero p.lead{font-size:1.05rem;color:var(--fg-dim);max-width:540px;margin-bottom:34px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:0.9rem;
+    padding:12px 22px;border-radius:8px;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s, border-color .15s, background .15s, color .15s;
+  }
+  .btn-primary{cursor:pointer;background:var(--accent);color:#04140f;}
+  .btn-primary:hover{transform:translateY(-1px);background:#45e6bc;}
+  .btn-ghost{background:transparent;cursor:pointer;border-color:var(--border);color:var(--fg);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0;border-top:1px solid var(--border);}
+  .section-head{margin-bottom:40px;max-width:600px;}
+  .section-head span.tag{font-family:var(--font-mono);font-size:0.76rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;display:block;border:0;padding:0;}
+  .section-head h2{font-size:clamp(1.5rem,3.2vw,2rem);margin-bottom:10px;}
+  .section-head p{color:var(--fg-dim);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  .about-body{max-width:640px;color:var(--fg-dim);}
+  .about-body p{margin:0 0 16px;}
+  .about-body strong{color:var(--fg);font-weight:600;}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;}
+  .skill-group h3{font-size:0.95rem;color:var(--fg);margin-bottom:14px;font-weight:600;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--font-mono);font-size:0.78rem;color:var(--fg-dim);
+    border:1px solid var(--border);border-radius:6px;padding:5px 10px;
+  }
+
+  /* ---------- projects ---------- */
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .project-card{
+    background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;
+    padding:24px;min-width:0;transition:border-color .2s;
+  }
+  .project-card:hover{border-color:var(--accent);}
+  .project-card h3{font-size:1.05rem;margin-bottom:10px;}
+  .project-card p{color:var(--fg-dim);font-size:0.9rem;margin:0 0 16px;}
+  .stack-row{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--font-mono);font-size:0.74rem;color:var(--fg-dim);}
+  .stack-row span:not(:last-child)::after{content:" ·";margin-left:6px;}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:start;}
+  .contact-list{display:flex;flex-direction:column;gap:16px;}
+  .contact-row{display:flex;flex-direction:column;gap:3px;}
+  .contact-row .label{font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-dim);letter-spacing:0.06em;text-transform:uppercase;}
+  .contact-row .value{font-size:1rem;color:var(--fg);}
+  .copy-btn{
+    background:none;border:1px solid var(--border);color:var(--fg-dim);
+    font-family:var(--font-mono);font-size:0.78rem;padding:7px 12px;border-radius:6px;
+    cursor:pointer;margin-left:10px;transition:border-color .2s, color .2s;
+  }
+  .copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+  footer{padding:30px 0;color:var(--fg-dim);font-size:0.82rem;border-top:1px solid var(--border);}
+
+  /* ---------- email modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(5,7,10,0.72);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;}
+  .modal-overlay[hidden]{display:none;}
+  .modal-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:460px;width:100%;position:relative;max-height:85vh;overflow-y:auto;}
+  .modal-box h3{font-size:1.05rem;margin-bottom:18px;}
+  .modal-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--fg-dim);font-size:1.5rem;line-height:1;cursor:pointer;padding:4px 8px;}
+  .modal-close:hover{color:var(--fg);}
+  .modal-field{margin-bottom:14px;display:flex;flex-direction:column;gap:5px;}
+  .modal-field .mlabel{font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-dim);letter-spacing:0.05em;text-transform:uppercase;}
+  .modal-field .mvalue{font-size:0.9rem;color:var(--fg);}
+  .modal-field input,.modal-field textarea{
+    background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--fg);
+    font-family:var(--font-body);font-size:0.88rem;padding:9px 11px;resize:vertical;width:100%;
+  }
+  .modal-field input:focus,.modal-field textarea:focus{outline:none;border-color:var(--accent);}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+
+  @media (max-width:760px){
+    .skill-groups{grid-template-columns:1fr;}
+    .project-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;gap:28px;}
+    .navlinks{gap:18px;}.navlinks .sembunyi{display:none;}.hero{padding:104px 0 64px;}.jasa-grid{grid-template-columns:1fr;}.langkah{grid-template-columns:1fr;}
+    
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none;opacity:1;transform:none;}
+    
+  }
+
+  .ilus{position:relative;}
+  .ilus span{position:absolute;left:10px;bottom:10px;background:rgba(10,14,19,.85);color:#fff;font-size:.74rem;line-height:1;padding:6px 9px;border-radius:5px;}
+  .modal-field select{background:var(--bg);border:1px solid var(--border);border-radius:7px;color:var(--fg);font:400 .88rem var(--font-body);padding:9px 11px;width:100%;}
+  .modal-field select:focus{outline:none;border-color:var(--accent);}
+  .modal-box .modal-field input,.modal-box .modal-field textarea,.modal-box .modal-field select{font-size:1rem;}
+  .wa-layar{background:#0b141a;border:1px solid var(--border);border-radius:10px;padding:16px 14px;margin-bottom:16px;}
+  .wa-balon{background:#005c4b;color:#e9edef;border-radius:10px 0 10px 10px;padding:9px 12px;margin-left:auto;width:fit-content;max-width:92%;font-size:.9rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .hero-ctas{margin-bottom:0;}
+  .jasa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .langkah{list-style:none;counter-reset:n;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;color:var(--fg-dim);font-size:.94rem;}
+  .langkah li{counter-increment:n;}
+  .langkah li::before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font:600 .95rem var(--font-display);margin-bottom:14px;}
+  .langkah b{display:block;color:var(--fg);font-size:1.02rem;}
+  @media (max-width:760px){.jasa-grid{grid-template-columns:1fr;}.langkah{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand" id="brandHome">Ari Maulana</a>
+    <div class="navlinks">
+      <a href="#jasa">Jasa</a>
+      <a href="#karya">Karya</a>
+      <a href="#cara" class="sembunyi">Cara kerja</a>
+      <a href="#keahlian" class="sembunyi">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Website dan aplikasi web <span class="accent-word">untuk usaha Anda</span></h1>
+      <p class="lead">Saya Ari, developer di Jakarta. Saya bantu usaha Anda punya website yang berfungsi dan pencatatan yang rapi, lalu bantu merawatnya.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/6285922481808?text=Halo%20Ari%2C%20saya%20mau%20tanya%20soal%20jasanya.%0A%0ANama%20usaha%3A%20%0AYang%20dibutuhkan%20%28website%20/%20perawatan%20/%20aplikasi%29%3A%20" class="btn btn-primary js-wa" target="_blank" rel="noopener">Chat lewat WhatsApp</a>
+        <a href="#karya" class="btn btn-ghost">Lihat karya</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="jasa">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Jasa</span>
+      <h2>Yang bisa saya kerjakan</h2>
+      <p>Kebutuhan Anda tidak ada di sini? Ceritakan saja, nanti kita bahas.</p>
+    </div>
+    <div class="jasa-grid reveal">
+      <div class="project-card">
+        <h3>Website baru</h3>
+        <p>Profil usaha, landing page, atau toko online yang enak dibuka di HP, dengan tombol WhatsApp yang langsung ke Anda.</p>
+      </div>
+      <div class="project-card">
+        <h3>Perbaikan dan perawatan</h3>
+        <p>Benerin website yang sudah ada: nomor salah, tampilan berantakan di HP, isi yang sudah lama. Bisa dirawat tiap bulan.</p>
+      </div>
+      <div class="project-card">
+        <h3>Aplikasi sesuai kebutuhan</h3>
+        <p>Aplikasi web yang mengikuti cara kerja Anda. Misalnya kasir, stok, ERP, toko online, booking, absensi, invoice, data pelanggan, laporan keuangan, dan lainnya.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="karya">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Karya</span>
+      <h2>Yang pernah saya buat</h2>
+      <p>Gambar bertanda "Ilustrasi" adalah contoh tampilan dengan data karangan, bukan tangkapan layar aplikasi aslinya.</p>
+    </div>
+    <div class="project-grid reveal">
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-erp.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi ringkasan pembelian ERP"><span>Ilustrasi</span></div>
+        <h3>Sistem ERP</h3>
+        <p>Sistem internal untuk pembelian, stok, dan laporan di perusahaan menengah.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-kasir.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi layar aplikasi kasir"><span>Ilustrasi</span></div>
+        <h3>Aplikasi kasir</h3>
+        <p>Aplikasi kasir berbasis web untuk toko kecil, lengkap dengan stok, transaksi, dan laporan.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-money-changer.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi layar jual beli valas"><span>Ilustrasi</span></div>
+        <h3>Sistem money changer</h3>
+        <p>Pencatatan kurs, jual beli mata uang asing, dan laporan transaksi.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-absensi.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi rekap kehadiran karyawan"><span>Ilustrasi</span></div>
+        <h3>Sistem absensi</h3>
+        <p>Pencatatan kehadiran, izin, dan rekap karyawan.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-pemerintahan.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi daftar pengajuan layanan"><span>Ilustrasi</span></div>
+        <h3>Sistem pemerintahan</h3>
+        <p>Aplikasi untuk instansi pemerintah, dari pengajuan layanan sampai laporan data.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-eticket.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi tiket digital dengan kode"><span>Ilustrasi</span></div>
+        <h3>E-ticket</h3>
+        <p>Sistem tiket digital, dari pemesanan sampai pengecekan tiket.</p>
+        
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-invoice.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi invoice"><span>Ilustrasi</span></div>
+        <h3>Aplikasi invoice</h3>
+        <p>Pembuatan invoice dan pencatatan status pembayaran.</p>
+        
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-pelanggan.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi daftar pelanggan"><span>Ilustrasi</span></div>
+        <h3>Data pelanggan</h3>
+        <p>Data pelanggan yang rapi dan mudah dicari, lengkap dengan riwayatnya.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-ecommerce.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi halaman toko online"><span>Ilustrasi</span></div>
+        <h3>Sistem e-commerce</h3>
+        <p>Sistem toko online untuk banyak penjual, dari katalog dan keranjang sampai pengelolaan pesanan.</p>
+        <div class="stack-row"><span>Ruby on Rails</span><span>MongoDB</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-keuangan.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi ringkasan keuangan keluarga"><span>Ilustrasi</span></div>
+        <h3>Aplikasi keuangan keluarga</h3>
+        <p>Pencatatan keuangan dan kesehatan untuk beberapa pengguna, dengan data tiap orang terpisah.</p>
+        <div class="stack-row"><span>Laravel</span><span>MySQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-aplikasi-hp.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi aplikasi kebiasaan dan langkah di HP"><span>Ilustrasi</span></div>
+        <h3>Habit Tracker dan Step Tracker</h3>
+        <p>Dua aplikasi Android untuk mencatat kebiasaan dan menghitung langkah, tanpa perlu daftar akun.</p>
+        <div class="stack-row"><span>React Native</span><span>TypeScript</span></div>
+      </div>
+      <div class="project-card">
+        <div class="ilus"><img src="aset/contoh-landing.jpg" width="960" height="540" loading="lazy" alt="Ilustrasi landing page kedai kopi"><span>Ilustrasi</span></div>
+        <h3>Landing page</h3>
+        <p>Halaman promosi produk yang ringan dan cepat dibuka.</p>
+        <div class="stack-row"><span>Node.js</span><span>REST API</span></div>
+      </div>
+      <div class="project-card">
+        <img src="aset/otp.jpg" width="1100" height="688" loading="lazy" alt="Halaman depan OnlineToolProvider">
+        <h3>OnlineToolProvider</h3>
+        <p>Kumpulan 18 alat online, dari kompres gambar dan PDF sampai pembuat QR code, dalam bahasa Indonesia dan Inggris.</p>
+        <div class="stack-row"><span>Laravel</span><span>JavaScript</span></div>
+      </div>
+      <div class="project-card">
+        <img src="aset/kiko.jpg" width="960" height="540" loading="lazy" alt="Cuplikan kartun lagu anak">
+        <h3>Kartun Kuping Ceria</h3>
+        <p>Video lagu anak yang gambar dan animasinya dibuat dengan program sendiri. <a href="https://youtu.be/Yz5zFiqj0tU" target="_blank" rel="noopener">Tonton Ayo Cuci Tangan</a></p>
+        <div class="stack-row"><span>Node.js</span><span>Python</span><span>FFmpeg</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cara">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Cara kerja</span>
+      <h2>Dari cerita sampai jadi</h2>
+    </div>
+    <ol class="langkah reveal">
+      <li><b>Cerita dulu</b>Anda jelaskan usahanya dan apa yang bikin repot.</li>
+      <li><b>Sepakati isinya</b>Saya kirim daftar pekerjaan, harga, dan perkiraan waktu.</li>
+      <li><b>Bayar DP</b>Besarnya kita sepakati di awal. Pengerjaan mulai setelah DP masuk.</li>
+      <li><b>Cek hasil dan pelunasan</b>Anda coba dulu, kita perbaiki bareng, lalu pelunasan setelah hasilnya sesuai kesepakatan.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Keahlian</span>
+      <h2>Teknologi yang saya pakai</h2>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="skill-group"><h3>Backend</h3><div class="tag-row"><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">Node.js</span><span class="tag">Ruby on Rails</span><span class="tag">REST API</span><span class="tag">Go</span></div></div>
+      <div class="skill-group"><h3>Tampilan</h3><div class="tag-row"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Blade</span><span class="tag">Alpine.js</span><span class="tag">Bootstrap</span><span class="tag">Tailwind CSS</span></div></div>
+      <div class="skill-group"><h3>Data</h3><div class="tag-row"><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
+      <div class="skill-group"><h3>Server</h3><div class="tag-row"><span class="tag">Docker</span><span class="tag">nginx</span><span class="tag">VPS</span><span class="tag">CI/CD</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="contact-grid reveal">
+      <div>
+        <span class="tag">Kontak</span>
+        <h2 style="margin-top:10px;margin-bottom:14px;font-size:clamp(1.5rem,3.2vw,2rem);">Punya usaha yang mau dirapikan?</h2>
+        <p style="color:var(--fg-dim);max-width:460px;">Ceritakan usahanya dan kendalanya. Tanya dulu juga boleh.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row"><span class="label">WhatsApp</span><span class="value">0859-2248-1808</span></div>
+        <a href="https://wa.me/6285922481808?text=Halo%20Ari%2C%20saya%20mau%20tanya%20soal%20jasanya.%0A%0ANama%20usaha%3A%20%0AYang%20dibutuhkan%20%28website%20/%20perawatan%20/%20aplikasi%29%3A%20" class="btn btn-primary js-wa" style="align-self:flex-start;" target="_blank" rel="noopener">Chat lewat WhatsApp</a>
+        <div class="contact-row"><span class="label">Email</span><span class="value">ari.maulana08@gmail.com</span></div>
+        <button type="button" class="btn btn-ghost js-email-cta" style="align-self:flex-start;">Kirim email</button>
+        <div class="contact-row"><span class="label">Lokasi</span><span class="value">Jakarta, Indonesia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Ari Maulana, Jakarta</div>
+</footer>
+
+<div class="modal-overlay" id="waModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="waJudul">
+    <button class="modal-close" id="waTutup" aria-label="Tutup" type="button">&times;</button>
+    <h3 id="waJudul">Chat Ari di WhatsApp</h3>
+    <div class="modal-field"><label class="mlabel" for="waUsaha">Nama usaha</label><input type="text" id="waUsaha" maxlength="80" placeholder="Boleh dikosongkan"></div>
+    <div class="modal-field"><label class="mlabel" for="waButuh">Yang dibutuhkan</label>
+      <select id="waButuh"><option value="">Belum tahu, mau tanya dulu</option><option>Website baru</option><option>Perbaikan atau perawatan website</option><option>Aplikasi web sesuai kebutuhan</option><option>Lainnya</option></select></div>
+    <div class="modal-field"><label class="mlabel" for="waCerita">Ceritakan singkat</label><textarea id="waCerita" rows="2" maxlength="500" placeholder="Boleh dikosongkan"></textarea></div>
+    <div class="modal-field" style="margin-bottom:6px;"><span class="mlabel">Preview pesan</span></div>
+    <div class="wa-layar"><div class="wa-balon" id="waBalon"></div></div>
+    <div class="modal-actions"><a href="#" id="waLanjut" class="btn btn-primary" target="_blank" rel="noopener">Lanjut ke WhatsApp</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="emailModalOverlay" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Tutup" type="button">&times;</button>
+    <h3 id="modalTitle">Kirim pesan</h3>
+    <div class="modal-field">
+      <span class="mlabel">Kepada</span>
+      <span class="mvalue">ari.maulana08@gmail.com</span>
+    </div>
+    <div class="modal-field">
+      <span class="mlabel">Judul</span>
+      <input type="text" id="modalSubject" value="Tanya jasa">
+    </div>
+    <div class="modal-field">
+      <span class="mlabel">Pesan</span>
+      <textarea id="modalBody" rows="7">Halo Ari,
+
+Nama usaha saya: 
+Yang saya butuhkan (website / perawatan / aplikasi): 
+Kendala sekarang: 
+
+Terima kasih.
+</textarea>
+    </div>
+    <div class="modal-actions">
+      <a href="#" id="modalSendLink" class="btn btn-primary">Buka di aplikasi email</a>
+      <button type="button" class="btn btn-ghost" id="modalCopy">Salin pesan</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---- brand scrolls to top ----
+  document.getElementById('brandHome').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ---- nav scroll-spy ----
+  const navLinks = document.querySelectorAll('.navlinks a[href^="#"]');
+  const spySections = ['jasa', 'karya', 'cara', 'keahlian', 'kontak']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+  spySections.forEach(sec => spyObserver.observe(sec));
+
+  // ---- scroll reveal ----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---- preview pesan WhatsApp ----
+  const waModal = document.getElementById('waModal');
+  const waIsi = ['waUsaha', 'waButuh', 'waCerita'].map(id => document.getElementById(id));
+  let waAsal = null;
+  function waPesan(){
+    const [usaha, butuh, cerita] = waIsi.map(el => el.value.trim());
+    const baris = [butuh ? 'Halo Ari, saya tertarik dengan jasanya.' : 'Halo Ari, saya mau tanya soal jasanya.'];
+    if (usaha || butuh || cerita) baris.push('');
+    if (usaha) baris.push('Nama usaha: ' + usaha);
+    if (butuh) baris.push('Kebutuhan: ' + butuh);
+    if (cerita) baris.push('Cerita singkat: ' + cerita);
+    const teks = baris.join('\n');
+    document.getElementById('waBalon').textContent = teks;
+    document.getElementById('waLanjut').href = 'https://wa.me/6285922481808?text=' + encodeURIComponent(teks);
+  }
+  function waTutup(){ waModal.hidden = true; if (waAsal) waAsal.focus(); }
+  document.querySelectorAll('.js-wa').forEach(a => a.addEventListener('click', (e) => {
+    e.preventDefault(); waAsal = a; waPesan(); waModal.hidden = false; document.getElementById('waTutup').focus();
+  }));
+  waIsi.forEach(el => el.addEventListener('input', waPesan));
+  document.getElementById('waTutup').addEventListener('click', waTutup);
+  document.getElementById('waLanjut').addEventListener('click', () => setTimeout(waTutup, 0));
+  waModal.addEventListener('click', (e) => { if (e.target === waModal) waTutup(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !waModal.hidden) waTutup(); });
+
+  // ---- email modal ----
+  const modal = document.getElementById('emailModalOverlay');
+  const subjectInput = document.getElementById('modalSubject');
+  const bodyInput = document.getElementById('modalBody');
+  const sendLink = document.getElementById('modalSendLink');
+  const modalCopyBtn = document.getElementById('modalCopy');
+
+  function updateMailto(){
+    const subject = encodeURIComponent(subjectInput.value);
+    const body = encodeURIComponent(bodyInput.value);
+    sendLink.href = `mailto:ari.maulana08@gmail.com?subject=${subject}&body=${body}`;
+  }
+  function openModal(){ modal.hidden = false; updateMailto(); }
+  function closeModal(){ modal.hidden = true; }
+
+  document.querySelectorAll('.js-email-cta').forEach(btn => btn.addEventListener('click', openModal));
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  subjectInput.addEventListener('input', updateMailto);
+  bodyInput.addEventListener('input', updateMailto);
+
+  modalCopyBtn.addEventListener('click', async () => {
+    const text = bodyInput.value;
+    try { await navigator.clipboard.writeText(text); modalCopyBtn.textContent = 'Tersalin'; }
+    catch (_) { bodyInput.select(); modalCopyBtn.textContent = 'Tekan Cmd/Ctrl+C'; }
+    setTimeout(() => modalCopyBtn.textContent = 'Salin pesan', 1800);
+  });
+
+</script>
+
+</body>
+</html>
